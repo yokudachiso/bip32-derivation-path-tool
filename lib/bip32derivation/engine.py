@@ -20,3 +20,6 @@ HARDENED_OFFSET = 2 ** 31
 XPRV_VERSIONS = {bytes.fromhex("0488ade4"): "mainnet", bytes.fromhex("04358394"): "testnet"}
 XPUB_VERSIONS = {bytes.fromhex("0488b21e"): "mainnet", bytes.fromhex("043587cf"): "testnet"}
 
+BASE58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+
+
