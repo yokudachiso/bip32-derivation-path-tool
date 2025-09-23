@@ -18,3 +18,5 @@ GENERATOR_Y = 326705100207588169780830851305070431844712733806592432759389043357
 HARDENED_OFFSET = 2 ** 31
 
 XPRV_VERSIONS = {bytes.fromhex("0488ade4"): "mainnet", bytes.fromhex("04358394"): "testnet"}
+XPUB_VERSIONS = {bytes.fromhex("0488b21e"): "mainnet", bytes.fromhex("043587cf"): "testnet"}
+
