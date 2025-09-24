@@ -27,3 +27,7 @@ class Bip32Error(ValueError):
     """Base error for BIP32 operations."""
 
 
+class KeyError(Bip32Error):
+    """Raised when an extended key cannot be parsed."""
+
+
