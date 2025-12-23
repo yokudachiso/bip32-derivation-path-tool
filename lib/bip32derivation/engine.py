@@ -48,3 +48,37 @@ class ExtendedKey:
     network: str
     is_private: bool
 
+    def child(self, index: int) -> "ExtendedKey":
+        if index < 0 or index >= 2 ** 32:
+            raise DerivationError("child index out of range")
+        hardened = index >= HARDENED_OFFSET
+        if hardened and not self.is_private:
+            raise DerivationError("cannot derive hardened child from a public key")
+        data = self._serialize_for_hmac(index, hardened)
+        digest = hmac.new(self.chain_code, data, hashlib.sha512).digest()
+        left, right = digest[:32], digest[32:]
+        tweak = int.from_bytes(left, "big")
+        if tweak >= CURVE_ORDER:
+            raise DerivationError("invalid child tweak")
+        if self.is_private:
+            parent_scalar = int.from_bytes(self.key_data, "big")
+            child_scalar = (parent_scalar + tweak) % CURVE_ORDER
+            if child_scalar == 0:
+                raise DerivationError("invalid child scalar")
+            child_key = child_scalar.to_bytes(32, "big")
+        else:
+            point = _point_add(_scalar_mult(tweak, _generator()), _decode_point(self.key_data))
+            if point is None:
+                raise DerivationError("invalid child point")
+            child_key = _encode_point(point)
+        return ExtendedKey(
+            version=self.version,
+            depth=self.depth + 1,
+            parent_fingerprint=self.fingerprint(),
+            child_number=index,
+            chain_code=right,
+            key_data=child_key,
+            network=self.network,
+            is_private=self.is_private,
+        )
+
