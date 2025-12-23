@@ -31,3 +31,7 @@ class KeyError(Bip32Error):
     """Raised when an extended key cannot be parsed."""
 
 
+class DerivationError(Bip32Error):
+    """Raised when a child key cannot be derived."""
+
+
