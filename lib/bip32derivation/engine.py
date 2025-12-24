@@ -96,3 +96,7 @@ class ExtendedKey:
             return _encode_point(_scalar_mult(scalar, _generator()))
         return self.key_data
 
+    def fingerprint(self) -> bytes:
+        digest = hashlib.new("ripemd160", hashlib.sha256(self.public_key_bytes()).digest()).digest()
+        return digest[:4]
+
