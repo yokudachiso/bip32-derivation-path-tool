@@ -100,3 +100,16 @@ class ExtendedKey:
         digest = hashlib.new("ripemd160", hashlib.sha256(self.public_key_bytes()).digest()).digest()
         return digest[:4]
 
+    def serialize(self) -> str:
+        key_bytes = (b"\x00" + self.key_data) if self.is_private else self.key_data
+        payload = (
+            self.version
+            + bytes([self.depth])
+            + self.parent_fingerprint
+            + self.child_number.to_bytes(4, "big")
+            + self.chain_code
+            + key_bytes
+        )
+        checksum = hashlib.sha256(hashlib.sha256(payload).digest()).digest()[:4]
+        return _base58_encode(payload + checksum)
+
