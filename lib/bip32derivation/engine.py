@@ -113,3 +113,18 @@ class ExtendedKey:
         checksum = hashlib.sha256(hashlib.sha256(payload).digest()).digest()[:4]
         return _base58_encode(payload + checksum)
 
+    def neutered(self) -> "ExtendedKey":
+        if not self.is_private:
+            return self
+        version = bytes.fromhex("0488b21e") if self.network == "mainnet" else bytes.fromhex("043587cf")
+        return ExtendedKey(
+            version=version,
+            depth=self.depth,
+            parent_fingerprint=self.parent_fingerprint,
+            child_number=self.child_number,
+            chain_code=self.chain_code,
+            key_data=self.public_key_bytes(),
+            network=self.network,
+            is_private=False,
+        )
+
