@@ -128,3 +128,10 @@ class ExtendedKey:
             is_private=False,
         )
 
+    def derive_path(self, path: str) -> "ExtendedKey":
+        key = self
+        for index in parse_path(path):
+            key = key.child(index)
+        return key
+
+
