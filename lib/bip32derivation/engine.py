@@ -135,3 +135,26 @@ class ExtendedKey:
         return key
 
 
+def parse_path(path: str) -> List[int]:
+    """Parse a BIP32 path such as m/44'/0'/0'/0/0 into child indexes."""
+    cleaned = path.strip()
+    if not cleaned:
+        raise DerivationError("empty derivation path")
+    parts = cleaned.split("/")
+    if parts[0] in ("m", "M"):
+        parts = parts[1:]
+    indexes: List[int] = []
+    for part in parts:
+        if not part:
+            raise DerivationError("empty path segment")
+        hardened = part.endswith("'")
+        digits = part[:-1] if hardened else part
+        if not digits.isdigit():
+            raise DerivationError(f"invalid path segment: {part}")
+        value = int(digits)
+        if value >= HARDENED_OFFSET:
+            raise DerivationError(f"segment out of range: {part}")
+        indexes.append(value + (HARDENED_OFFSET if hardened else 0))
+    return indexes
+
+
