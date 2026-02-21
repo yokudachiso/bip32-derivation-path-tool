@@ -158,3 +158,13 @@ def parse_path(path: str) -> List[int]:
     return indexes
 
 
+def format_path(indexes: List[int], root: str = "m") -> str:
+    parts = [root]
+    for index in indexes:
+        if index >= HARDENED_OFFSET:
+            parts.append(f"{index - HARDENED_OFFSET}'")
+        else:
+            parts.append(str(index))
+    return "/".join(parts)
+
+
