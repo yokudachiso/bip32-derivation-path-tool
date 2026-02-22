@@ -233,3 +233,7 @@ def _base58_decode(text: str) -> bytes:
     return b"\x00" * leading + body
 
 
+def _generator() -> Tuple[int, int]:
+    return GENERATOR_X, GENERATOR_Y
+
+
