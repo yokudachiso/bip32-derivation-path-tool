@@ -168,3 +168,10 @@ def format_path(indexes: List[int], root: str = "m") -> str:
     return "/".join(parts)
 
 
+def bip44_path(coin_type: int, account: int, change: int, address_index: int) -> str:
+    """Build a BIP44 path for the given account, change chain and address index."""
+    if account < 0 or change not in (0, 1) or address_index < 0:
+        raise DerivationError("invalid BIP44 component")
+    return f"m/44'/{coin_type}'/{account}'/{change}/{address_index}"
+
+
