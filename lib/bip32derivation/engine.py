@@ -237,3 +237,7 @@ def _generator() -> Tuple[int, int]:
     return GENERATOR_X, GENERATOR_Y
 
 
+def _inverse(value: int, modulus: int) -> int:
+    return pow(value % modulus, modulus - 2, modulus)
+
+
