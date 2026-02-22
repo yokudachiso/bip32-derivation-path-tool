@@ -259,3 +259,14 @@ def _point_add(p: Optional[Tuple[int, int]], q: Optional[Tuple[int, int]]) -> Op
     return x3, y3
 
 
+def _scalar_mult(scalar: int, point: Tuple[int, int]) -> Optional[Tuple[int, int]]:
+    result: Optional[Tuple[int, int]] = None
+    addend: Optional[Tuple[int, int]] = point
+    while scalar:
+        if scalar & 1:
+            result = _point_add(result, addend)
+        addend = _point_add(addend, addend)
+        scalar >>= 1
+    return result
+
+
