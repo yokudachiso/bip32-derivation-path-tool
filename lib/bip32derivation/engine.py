@@ -270,3 +270,11 @@ def _scalar_mult(scalar: int, point: Tuple[int, int]) -> Optional[Tuple[int, int
     return result
 
 
+def _encode_point(point: Optional[Tuple[int, int]]) -> bytes:
+    if point is None:
+        raise DerivationError("point at infinity")
+    x, y = point
+    prefix = b"\x02" if y % 2 == 0 else b"\x03"
+    return prefix + x.to_bytes(32, "big")
+
+
