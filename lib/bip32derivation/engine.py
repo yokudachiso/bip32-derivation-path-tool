@@ -175,3 +175,39 @@ def bip44_path(coin_type: int, account: int, change: int, address_index: int) ->
     return f"m/44'/{coin_type}'/{account}'/{change}/{address_index}"
 
 
+def parse_extended_key(text: str) -> ExtendedKey:
+    """Decode a base58check xprv or xpub string into an ExtendedKey."""
+    raw = _base58_decode(text.strip())
+    if len(raw) != 82:
+        raise KeyError("extended key must be 82 bytes")
+    payload, checksum = raw[:-4], raw[-4:]
+    expected = hashlib.sha256(hashlib.sha256(payload).digest()).digest()[:4]
+    if checksum != expected:
+        raise KeyError("checksum mismatch")
+    version = payload[:4]
+    if version in XPRV_VERSIONS:
+        network, is_private = XPRV_VERSIONS[version], True
+    elif version in XPUB_VERSIONS:
+        network, is_private = XPUB_VERSIONS[version], False
+    else:
+        raise KeyError("unknown extended key version")
+    key_data = payload[45:78]
+    if is_private:
+        if key_data[0] != 0:
+            raise KeyError("private key prefix must be zero")
+        key_data = key_data[1:]
+    else:
+        if key_data[0] not in (2, 3):
+            raise KeyError("public key must be compressed")
+    return ExtendedKey(
+        version=version,
+        depth=payload[4],
+        parent_fingerprint=payload[5:9],
+        child_number=int.from_bytes(payload[9:13], "big"),
+        chain_code=payload[13:45],
+        key_data=key_data,
+        network=network,
+        is_private=is_private,
+    )
+
+
