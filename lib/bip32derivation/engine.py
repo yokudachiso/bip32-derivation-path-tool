@@ -241,3 +241,21 @@ def _inverse(value: int, modulus: int) -> int:
     return pow(value % modulus, modulus - 2, modulus)
 
 
+def _point_add(p: Optional[Tuple[int, int]], q: Optional[Tuple[int, int]]) -> Optional[Tuple[int, int]]:
+    if p is None:
+        return q
+    if q is None:
+        return p
+    x1, y1 = p
+    x2, y2 = q
+    if x1 == x2 and (y1 + y2) % FIELD_PRIME == 0:
+        return None
+    if p == q:
+        slope = (3 * x1 * x1) * _inverse(2 * y1, FIELD_PRIME) % FIELD_PRIME
+    else:
+        slope = (y2 - y1) * _inverse(x2 - x1, FIELD_PRIME) % FIELD_PRIME
+    x3 = (slope * slope - x1 - x2) % FIELD_PRIME
+    y3 = (slope * (x1 - x3) - y1) % FIELD_PRIME
+    return x3, y3
+
+
