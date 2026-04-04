@@ -43,3 +43,18 @@ def walk(key: ExtendedKey, path: str, count: int) -> List[str]:
     return lines
 
 
+def main(argv: List[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        key = parse_extended_key(args.key)
+        lines = walk(key, args.path, args.list)
+    except Bip32Error as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    print(f"network: {key.network}")
+    print(f"root: {key.serialize()}")
+    for line in lines:
+        print(line)
+    return 0
+
+
