@@ -10,3 +10,4 @@ from bip32derivation.engine import (
 )
 
 
+class PathTests(unittest.TestCase):
