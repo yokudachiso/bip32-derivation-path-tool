@@ -11,3 +11,8 @@ from bip32derivation.engine import (
 
 
 class PathTests(unittest.TestCase):
+    def test_parse_and_format_roundtrip(self) -> None:
+        indexes = parse_path("m/44'/0'/0'/0/5")
+        self.assertEqual(indexes[:3], [44 + 2 ** 31, 2 ** 31, 2 ** 31])
+        self.assertEqual(format_path(indexes), "m/44'/0'/0'/0/5")
+
