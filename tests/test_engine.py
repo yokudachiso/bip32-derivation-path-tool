@@ -16,3 +16,8 @@ class PathTests(unittest.TestCase):
         self.assertEqual(indexes[:3], [44 + 2 ** 31, 2 ** 31, 2 ** 31])
         self.assertEqual(format_path(indexes), "m/44'/0'/0'/0/5")
 
+    def test_bip44_path_rejects_bad_change(self) -> None:
+        self.assertEqual(bip44_path(0, 0, 1, 3), "m/44'/0'/0'/1/3")
+        with self.assertRaises(DerivationError):
+            bip44_path(0, 0, 2, 0)
+
