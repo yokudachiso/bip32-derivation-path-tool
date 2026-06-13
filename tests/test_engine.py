@@ -26,3 +26,5 @@ class PathTests(unittest.TestCase):
             parse_extended_key("not-a-valid-extended-key")
 
 
+if __name__ == "__main__":
+    unittest.main()
