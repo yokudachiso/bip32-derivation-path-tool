@@ -28,3 +28,7 @@ bip32-derivation-path xpub6CUGRUonZSQ4TWtTMmzXdrXDtypWKiKrhko4egpiMZbpiaQL2jkwSB
 
 List five consecutive addresses on the final chain segment:
 
+```sh
+bip32-derivation-path xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqjiChkVvvNKmPGJxWUtg6LnF5kejMRNNU3TGtRBeJgk33yuGBxrMPHi m/44'/0'/0'/0/0 --list 5
+```
+
