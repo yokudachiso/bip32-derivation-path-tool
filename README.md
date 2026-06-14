@@ -43,3 +43,5 @@ child = key.derive_path(format_path(indexes))
 print(child.serialize())
 ```
 
+This workflow mirrors a typical hd wallet derivation python pipeline: parse, validate, derive, serialize.
+
