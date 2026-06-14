@@ -34,3 +34,12 @@ bip32-derivation-path xprv9s21ZrQH143K3QTDL4LXw2F7HEK3wJUD2nW2nRk4stbPy6cq3jPPqj
 
 Programmatic use of the same engine:
 
+```python
+from bip32derivation.engine import parse_extended_key, parse_path, format_path
+
+key = parse_extended_key("xpub6CUGRUonZSQ4TWtTMmzXdrXDtypWKiKrhko4egpiMZbpiaQL2jkwSB1icqYh2cfDfVxdx4df189oLKnC5fSwqPfgyP3hooxujYzAu3fDVmz")
+indexes = parse_path("m/44'/0'/0'/0/0")
+child = key.derive_path(format_path(indexes))
+print(child.serialize())
+```
+
