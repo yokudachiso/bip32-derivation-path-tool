@@ -26,3 +26,5 @@ Inspect a path against an extended public key:
 bip32-derivation-path xpub6CUGRUonZSQ4TWtTMmzXdrXDtypWKiKrhko4egpiMZbpiaQL2jkwSB1icqYh2cfDfVxdx4df189oLKnC5fSwqPfgyP3hooxujYzAu3fDVmz m/44'/0'/0'/0/0
 ```
 
+List five consecutive addresses on the final chain segment:
+
