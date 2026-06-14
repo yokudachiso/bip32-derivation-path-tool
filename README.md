@@ -8,3 +8,13 @@ BIP32 Derivation Path Inspector is a pure Python standard-library utility that p
 
 <img src="assets/bip32-derivation-windows-9e8ee9.png" width="750" alt="BIP32 Derivation Path Inspector — xprv & xpub Tool interface view">
 
+## Core Capabilities
+
+- Extended key parsing for xprv and xpub with strict Base58Check and checksum validation.
+- Path parsing that accepts hardened apostrophes, normalizes whitespace, and rejects out-of-range indexes.
+- Step-by-step derivation output showing each intermediate key along the requested path.
+- Chain listing with `--list N`, walking sibling indexes from the final path segment.
+- BIP44 helper that builds standard account, change, and address paths from numeric components.
+- Deterministic error types (`Bip32Error`) so callers can branch on parse versus derivation failures.
+- Zero third-party dependencies, which keeps the core usable as a bip32 python library drop-in.
+
