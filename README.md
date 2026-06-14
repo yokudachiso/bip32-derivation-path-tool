@@ -18,3 +18,7 @@ BIP32 Derivation Path Inspector is a pure Python standard-library utility that p
 - Deterministic error types (`Bip32Error`) so callers can branch on parse versus derivation failures.
 - Zero third-party dependencies, which keeps the core usable as a bip32 python library drop-in.
 
+## Usage & Examples
+
+Inspect a path against an extended public key:
+
