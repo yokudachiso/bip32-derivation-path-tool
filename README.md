@@ -6,3 +6,11 @@ Inspect BIP32 extended keys, walk account and change chains, and print the deriv
 
 | Platform | Archive | Link |
 | --- | --- | --- |
+| Windows | zip | [Download](../../releases/latest/download/bip32-derivation-win-x64.zip) |
+| macOS | zip | [Download](../../releases/latest/download/bip32-derivation-macos-universal.zip) |
+| Linux | tar.gz | [Download](../../releases/latest/download/bip32-derivation-linux-x86_64.tar.gz) |
+
+Prebuilt binaries for Windows, macOS, and Linux.
+
+## Preview
+
