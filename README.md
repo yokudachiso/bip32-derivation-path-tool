@@ -14,3 +14,11 @@ Prebuilt binaries for Windows, macOS, and Linux.
 
 ## Preview
 
+<img src="assets/bip32-derivation-windows-9e8ee9.png" width="750" alt="BIP32 Derivation Path Inspector — xprv & xpub Tool interface view">
+
+## Features
+
+- Parse mainnet and testnet xprv/xpub keys with base58check validation.
+- Derive hardened and non-hardened children using secp256k1 arithmetic.
+- Build BIP44 paths with account, change, and address index components.
+- Walk a path and print the serialized key at every step.
