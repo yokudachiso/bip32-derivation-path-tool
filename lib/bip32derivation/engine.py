@@ -23,3 +23,11 @@ XPUB_VERSIONS = {bytes.fromhex("0488b21e"): "mainnet", bytes.fromhex("043587cf")
 BASE58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 
 
+class Bip32Error(ValueError):
+    """Base error for BIP32 operations."""
+
+
+class KeyError(Bip32Error):
+    """Raised when an extended key cannot be parsed."""
+
+
