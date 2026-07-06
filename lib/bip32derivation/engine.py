@@ -40,3 +40,11 @@ class ExtendedKey:
     """A parsed BIP32 extended private or public key."""
 
     version: bytes
+    depth: int
+    parent_fingerprint: bytes
+    child_number: int
+    chain_code: bytes
+    key_data: bytes
+    network: str
+    is_private: bool
+
