@@ -6,3 +6,10 @@ from .engine import (
     ExtendedKey,
     KeyError,
     bip44_path,
+    format_path,
+    parse_extended_key,
+    parse_path,
+)
+
+__all__ = [
+    "Bip32Error",
