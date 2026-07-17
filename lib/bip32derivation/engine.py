@@ -48,3 +48,11 @@ class ExtendedKey:
     network: str
     is_private: bool
 
+    def child(self, index: int) -> "ExtendedKey":
+        if index < 0 or index >= 2 ** 32:
+            raise DerivationError("child index out of range")
+        hardened = index >= HARDENED_OFFSET
+        if hardened and not self.is_private:
+            raise DerivationError("cannot derive hardened child from a public key")
+        data = self._serialize_for_hmac(index, hardened)
+        digest = hmac.new(self.chain_code, data, hashlib.sha512).digest()
