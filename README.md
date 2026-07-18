@@ -22,3 +22,11 @@ Prebuilt binaries for Windows, macOS, and Linux.
 - Derive hardened and non-hardened children using secp256k1 arithmetic.
 - Build BIP44 paths with account, change, and address index components.
 - Walk a path and print the serialized key at every step.
+- List consecutive addresses along a final chain from the CLI.
+- Standard library only, with deterministic unit tests.
+
+## Getting Started
+
+Run the positional CLI with an extended key and a derivation path:
+
+```bash
