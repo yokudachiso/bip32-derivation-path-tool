@@ -30,3 +30,12 @@ Prebuilt binaries for Windows, macOS, and Linux.
 Run the positional CLI with an extended key and a derivation path:
 
 ```bash
+python3 bin/bip32-derivation-path.py <xprv-or-xpub> "m/44'/0'/0'/0/0"
+```
+
+Add `--list 5` to print five consecutive addresses along the final chain. Errors are reported on stderr with exit code 2. The same logic is importable as a BIP44 Python library, so scripts can call the path parser and derivation helpers directly without shelling out.
+
+## Screenshots
+
+| Input | Result |
+| --- | --- |
