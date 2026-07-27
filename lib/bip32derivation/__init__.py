@@ -13,3 +13,11 @@ from .engine import (
 
 __all__ = [
     "Bip32Error",
+    "DerivationError",
+    "ExtendedKey",
+    "KeyError",
+    "bip44_path",
+    "format_path",
+    "parse_extended_key",
+    "parse_path",
+]
