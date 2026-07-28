@@ -56,3 +56,12 @@ class ExtendedKey:
             raise DerivationError("cannot derive hardened child from a public key")
         data = self._serialize_for_hmac(index, hardened)
         digest = hmac.new(self.chain_code, data, hashlib.sha512).digest()
+        left, right = digest[:32], digest[32:]
+        tweak = int.from_bytes(left, "big")
+        if tweak >= CURVE_ORDER:
+            raise DerivationError("invalid child tweak")
+        if self.is_private:
+            parent_scalar = int.from_bytes(self.key_data, "big")
+            child_scalar = (parent_scalar + tweak) % CURVE_ORDER
+            if child_scalar == 0:
+                raise DerivationError("invalid child scalar")
