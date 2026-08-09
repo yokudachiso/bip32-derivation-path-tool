@@ -47,3 +47,11 @@ Add `--list 5` to print five consecutive addresses along the final chain. Errors
 
 Additional output summary captured during a derivation run.
 
+</details>
+
+## Development
+
+```text
+pyproject.toml
+lib/bip32derivation/__init__.py
+lib/bip32derivation/engine.py
