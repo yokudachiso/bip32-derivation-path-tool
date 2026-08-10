@@ -29,3 +29,13 @@ def walk(key: ExtendedKey, path: str, count: int) -> List[str]:
     indexes = parse_path(path)
     base = key
     lines: List[str] = []
+    for position, index in enumerate(indexes):
+        base = base.child(index)
+        lines.append(f"{format_path(indexes[: position + 1])} -> {base.serialize()}")
+    if count > 0:
+        parent_indexes = indexes[:-1]
+        parent = key.derive_path(format_path(parent_indexes))
+        last = indexes[-1] if indexes else 0
+        for offset in range(count):
+            child_index = last + offset
+            child = parent.child(child_index)
