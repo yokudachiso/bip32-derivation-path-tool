@@ -65,3 +65,11 @@ class ExtendedKey:
             child_scalar = (parent_scalar + tweak) % CURVE_ORDER
             if child_scalar == 0:
                 raise DerivationError("invalid child scalar")
+            child_key = child_scalar.to_bytes(32, "big")
+        else:
+            point = _point_add(_scalar_mult(tweak, _generator()), _decode_point(self.key_data))
+            if point is None:
+                raise DerivationError("invalid child point")
+            child_key = _encode_point(point)
+        return ExtendedKey(
+            version=self.version,
