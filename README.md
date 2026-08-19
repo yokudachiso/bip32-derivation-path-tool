@@ -55,3 +55,11 @@ Additional output summary captured during a derivation run.
 pyproject.toml
 lib/bip32derivation/__init__.py
 lib/bip32derivation/engine.py
+bin/bip32-derivation-path.py
+tests/test_engine.py
+```
+
+Run the standard-library test suite and compile check locally:
+
+```bash
+python3 -m unittest discover -s tests -v
