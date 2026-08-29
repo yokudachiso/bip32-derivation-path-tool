@@ -63,3 +63,11 @@ Run the standard-library test suite and compile check locally:
 
 ```bash
 python3 -m unittest discover -s tests -v
+python3 -m compileall -q .
+```
+
+The package is a BIP44 Python library focused on derivation path inspection; tests cover path parsing, BIP44 validation, and checksum rejection.
+
+## Limitations
+
+This tool is for inspection and education. It does not provide mnemonic-to-seed generation, address encoding for every coin, or wallet storage. Always verify keys and paths in a trusted environment before use.
