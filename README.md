@@ -49,3 +49,5 @@ This workflow mirrors a typical hd wallet derivation python pipeline: parse, val
 
 Stack: python (py_lib_bin).
 
+Project structure:
+
