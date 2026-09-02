@@ -45,3 +45,7 @@ print(child.serialize())
 
 This workflow mirrors a typical hd wallet derivation python pipeline: parse, validate, derive, serialize.
 
+## Development
+
+Stack: python (py_lib_bin).
+
