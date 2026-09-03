@@ -51,3 +51,13 @@ Stack: python (py_lib_bin).
 
 Project structure:
 
+```text
+.gitignore
+bin/bip32-derivation-path.py
+lib/bip32derivation/__init__.py
+lib/bip32derivation/engine.py
+pyproject.toml
+tests/__init__.py
+tests/test_engine.py
+```
+
