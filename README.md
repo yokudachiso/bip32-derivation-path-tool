@@ -77,3 +77,5 @@ The repository is published under the MIT license; see `LICENSE` for the full te
 | <img src="assets/bip32-derivation-linux-0c4cf1.png" width="350" alt="BIP32 Derivation Path Inspector — xprv & xpub Tool CLI usage"> | <img src="assets/bip32-derivation-macos-ab873d.webp" width="350" alt="BIP32 Derivation Path Inspector — xprv & xpub Tool CLI usage"> |
 | <img src="assets/bip32-derivation-view1-b8b643.webp" width="350" alt="BIP32 Derivation Path Inspector — xprv & xpub Tool output summary"> |  |
 
+## Troubleshooting
+
