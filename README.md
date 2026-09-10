@@ -79,3 +79,7 @@ The repository is published under the MIT license; see `LICENSE` for the full te
 
 ## Troubleshooting
 
+### Why does my xpub fail with a checksum error?
+
+Base58Check decoding recomputes the double SHA-256 checksum over the payload and compares the final four bytes. A single transposed character, a stray space, or a truncated string will fail that comparison. Copy the key again from its source without wrapping, then retry.
+
