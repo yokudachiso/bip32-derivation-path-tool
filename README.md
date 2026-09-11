@@ -83,3 +83,7 @@ The repository is published under the MIT license; see `LICENSE` for the full te
 
 Base58Check decoding recomputes the double SHA-256 checksum over the payload and compares the final four bytes. A single transposed character, a stray space, or a truncated string will fail that comparison. Copy the key again from its source without wrapping, then retry.
 
+### Why is a hardened segment rejected for a public key?
+
+Hardened derivation needs the private scalar, so an xpub cannot produce children at indexes offset by 2^31. Either supply the matching xprv or drop the apostrophe markers and derive a non-hardened path from the public parent.
+
