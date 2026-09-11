@@ -73,3 +73,11 @@ class ExtendedKey:
             child_key = _encode_point(point)
         return ExtendedKey(
             version=self.version,
+            depth=self.depth + 1,
+            parent_fingerprint=self.fingerprint(),
+            child_number=index,
+            chain_code=right,
+            key_data=child_key,
+            network=self.network,
+            is_private=self.is_private,
+        )
