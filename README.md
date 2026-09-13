@@ -87,3 +87,7 @@ Base58Check decoding recomputes the double SHA-256 checksum over the payload and
 
 Hardened derivation needs the private scalar, so an xpub cannot produce children at indexes offset by 2^31. Either supply the matching xprv or drop the apostrophe markers and derive a non-hardened path from the public parent.
 
+### Why does the path parser complain about my input?
+
+Segments must be decimal integers below 2^31, optionally followed by an apostrophe. Empty segments, leading `m//`, or values such as 2147483648 are refused before any derivation runs. Normalize the string to the canonical `m/44'/0'/0'/0/0` form.
+
