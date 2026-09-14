@@ -39,3 +39,14 @@ def walk(key: ExtendedKey, path: str, count: int) -> List[str]:
         for offset in range(count):
             child_index = last + offset
             child = parent.child(child_index)
+            lines.append(f"{format_path(parent_indexes + [child_index])} -> {child.serialize()}")
+    return lines
+
+
+def main(argv: List[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        key = parse_extended_key(args.key)
+        lines = walk(key, args.path, args.list)
+    except Bip32Error as error:
+        print(f"error: {error}", file=sys.stderr)
