@@ -91,3 +91,7 @@ Hardened derivation needs the private scalar, so an xpub cannot produce children
 
 Segments must be decimal integers below 2^31, optionally followed by an apostrophe. Empty segments, leading `m//`, or values such as 2147483648 are refused before any derivation runs. Normalize the string to the canonical `m/44'/0'/0'/0/0` form.
 
+### How do I get more than one address from a single run?
+
+Pass `--list N` with the base path. The tool derives the parent of the last segment once, then walks N consecutive child indexes from that parent, printing each serialized result on its own line.
+
