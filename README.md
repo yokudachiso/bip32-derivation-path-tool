@@ -95,3 +95,7 @@ Segments must be decimal integers below 2^31, optionally followed by an apostrop
 
 Pass `--list N` with the base path. The tool derives the parent of the last segment once, then walks N consecutive child indexes from that parent, printing each serialized result on its own line.
 
+## Operational Constraints
+
+The tool is offline and never contacts a network or node. It performs no BIP39 wordlist lookup, no SHA-256 mnemonic checksum repair, and no seed generation; it operates strictly on already-serialized extended keys.
+
