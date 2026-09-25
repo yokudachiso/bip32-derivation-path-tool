@@ -20,3 +20,11 @@ class PathTests(unittest.TestCase):
         self.assertEqual(bip44_path(0, 0, 1, 3), "m/44'/0'/0'/1/3")
         with self.assertRaises(DerivationError):
             bip44_path(0, 0, 2, 0)
+
+    def test_extended_key_checksum_rejected(self) -> None:
+        with self.assertRaises(KeyError):
+            parse_extended_key("not-a-valid-extended-key")
+
+
+if __name__ == "__main__":
+    unittest.main()
