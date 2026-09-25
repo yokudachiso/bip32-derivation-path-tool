@@ -81,3 +81,11 @@ class ExtendedKey:
             network=self.network,
             is_private=self.is_private,
         )
+
+    def _serialize_for_hmac(self, index: int, hardened: bool) -> bytes:
+        index_bytes = index.to_bytes(4, "big")
+        if hardened:
+            prefix = b"\x00" + self.key_data
+        else:
+            prefix = self.public_key_bytes() if self.is_private else self.key_data
+        return prefix + index_bytes
