@@ -89,3 +89,12 @@ class ExtendedKey:
         else:
             prefix = self.public_key_bytes() if self.is_private else self.key_data
         return prefix + index_bytes
+
+    def public_key_bytes(self) -> bytes:
+        if self.is_private:
+            scalar = int.from_bytes(self.key_data, "big")
+            return _encode_point(_scalar_mult(scalar, _generator()))
+        return self.key_data
+
+    def fingerprint(self) -> bytes:
+        digest = hashlib.new("ripemd160", hashlib.sha256(self.public_key_bytes()).digest()).digest()
