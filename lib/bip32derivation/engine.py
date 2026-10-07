@@ -123,3 +123,11 @@ class ExtendedKey:
             parent_fingerprint=self.parent_fingerprint,
             child_number=self.child_number,
             chain_code=self.chain_code,
+            key_data=self.public_key_bytes(),
+            network=self.network,
+            is_private=False,
+        )
+
+    def derive_path(self, path: str) -> "ExtendedKey":
+        key = self
+        for index in parse_path(path):
