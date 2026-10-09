@@ -131,3 +131,11 @@ class ExtendedKey:
     def derive_path(self, path: str) -> "ExtendedKey":
         key = self
         for index in parse_path(path):
+            key = key.child(index)
+        return key
+
+
+def parse_path(path: str) -> List[int]:
+    """Parse a BIP32 path such as m/44'/0'/0'/0/0 into child indexes."""
+    cleaned = path.strip()
+    if not cleaned:
