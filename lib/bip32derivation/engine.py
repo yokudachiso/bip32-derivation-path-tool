@@ -139,3 +139,12 @@ def parse_path(path: str) -> List[int]:
     """Parse a BIP32 path such as m/44'/0'/0'/0/0 into child indexes."""
     cleaned = path.strip()
     if not cleaned:
+        raise DerivationError("empty derivation path")
+    parts = cleaned.split("/")
+    if parts[0] in ("m", "M"):
+        parts = parts[1:]
+    indexes: List[int] = []
+    for part in parts:
+        if not part:
+            raise DerivationError("empty path segment")
+        hardened = part.endswith("'")
