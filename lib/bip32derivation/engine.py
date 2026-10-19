@@ -148,3 +148,11 @@ def parse_path(path: str) -> List[int]:
         if not part:
             raise DerivationError("empty path segment")
         hardened = part.endswith("'")
+        digits = part[:-1] if hardened else part
+        if not digits.isdigit():
+            raise DerivationError(f"invalid path segment: {part}")
+        value = int(digits)
+        if value >= HARDENED_OFFSET:
+            raise DerivationError(f"segment out of range: {part}")
+        indexes.append(value + (HARDENED_OFFSET if hardened else 0))
+    return indexes
