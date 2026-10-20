@@ -156,3 +156,11 @@ def parse_path(path: str) -> List[int]:
             raise DerivationError(f"segment out of range: {part}")
         indexes.append(value + (HARDENED_OFFSET if hardened else 0))
     return indexes
+
+
+def format_path(indexes: List[int], root: str = "m") -> str:
+    parts = [root]
+    for index in indexes:
+        if index >= HARDENED_OFFSET:
+            parts.append(f"{index - HARDENED_OFFSET}'")
+        else:
