@@ -173,3 +173,11 @@ def bip44_path(coin_type: int, account: int, change: int, address_index: int) ->
     if account < 0 or change not in (0, 1) or address_index < 0:
         raise DerivationError("invalid BIP44 component")
     return f"m/44'/{coin_type}'/{account}'/{change}/{address_index}"
+
+
+def parse_extended_key(text: str) -> ExtendedKey:
+    """Decode a base58check xprv or xpub string into an ExtendedKey."""
+    raw = _base58_decode(text.strip())
+    if len(raw) != 82:
+        raise KeyError("extended key must be 82 bytes")
+    payload, checksum = raw[:-4], raw[-4:]
