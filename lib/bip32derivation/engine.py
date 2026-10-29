@@ -181,3 +181,11 @@ def parse_extended_key(text: str) -> ExtendedKey:
     if len(raw) != 82:
         raise KeyError("extended key must be 82 bytes")
     payload, checksum = raw[:-4], raw[-4:]
+    expected = hashlib.sha256(hashlib.sha256(payload).digest()).digest()[:4]
+    if checksum != expected:
+        raise KeyError("checksum mismatch")
+    version = payload[:4]
+    if version in XPRV_VERSIONS:
+        network, is_private = XPRV_VERSIONS[version], True
+    elif version in XPUB_VERSIONS:
+        network, is_private = XPUB_VERSIONS[version], False
