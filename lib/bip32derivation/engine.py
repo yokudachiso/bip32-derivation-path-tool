@@ -189,3 +189,12 @@ def parse_extended_key(text: str) -> ExtendedKey:
         network, is_private = XPRV_VERSIONS[version], True
     elif version in XPUB_VERSIONS:
         network, is_private = XPUB_VERSIONS[version], False
+    else:
+        raise KeyError("unknown extended key version")
+    key_data = payload[45:78]
+    if is_private:
+        if key_data[0] != 0:
+            raise KeyError("private key prefix must be zero")
+        key_data = key_data[1:]
+    else:
+        if key_data[0] not in (2, 3):
