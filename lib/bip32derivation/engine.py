@@ -206,3 +206,11 @@ def parse_extended_key(text: str) -> ExtendedKey:
         child_number=int.from_bytes(payload[9:13], "big"),
         chain_code=payload[13:45],
         key_data=key_data,
+        network=network,
+        is_private=is_private,
+    )
+
+
+def _base58_encode(data: bytes) -> str:
+    number = int.from_bytes(data, "big")
+    encoded = ""
