@@ -214,3 +214,11 @@ def parse_extended_key(text: str) -> ExtendedKey:
 def _base58_encode(data: bytes) -> str:
     number = int.from_bytes(data, "big")
     encoded = ""
+    while number > 0:
+        number, remainder = divmod(number, 58)
+        encoded = BASE58_ALPHABET[remainder] + encoded
+    leading = len(data) - len(data.lstrip(b"\x00"))
+    return "1" * leading + encoded
+
+
+def _base58_decode(text: str) -> bytes:
