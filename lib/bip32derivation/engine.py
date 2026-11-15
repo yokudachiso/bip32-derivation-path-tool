@@ -222,3 +222,12 @@ def _base58_encode(data: bytes) -> str:
 
 
 def _base58_decode(text: str) -> bytes:
+    number = 0
+    for char in text:
+        position = BASE58_ALPHABET.find(char)
+        if position < 0:
+            raise KeyError(f"invalid base58 character: {char}")
+        number = number * 58 + position
+    leading = len(text) - len(text.lstrip("1"))
+    body = number.to_bytes((number.bit_length() + 7) // 8, "big") if number else b""
+    return b"\x00" * leading + body
