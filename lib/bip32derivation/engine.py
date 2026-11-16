@@ -231,3 +231,11 @@ def _base58_decode(text: str) -> bytes:
     leading = len(text) - len(text.lstrip("1"))
     body = number.to_bytes((number.bit_length() + 7) // 8, "big") if number else b""
     return b"\x00" * leading + body
+
+
+def _generator() -> Tuple[int, int]:
+    return GENERATOR_X, GENERATOR_Y
+
+
+def _inverse(value: int, modulus: int) -> int:
+    return pow(value % modulus, modulus - 2, modulus)
