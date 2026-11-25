@@ -239,3 +239,11 @@ def _generator() -> Tuple[int, int]:
 
 def _inverse(value: int, modulus: int) -> int:
     return pow(value % modulus, modulus - 2, modulus)
+
+
+def _point_add(p: Optional[Tuple[int, int]], q: Optional[Tuple[int, int]]) -> Optional[Tuple[int, int]]:
+    if p is None:
+        return q
+    if q is None:
+        return p
+    x1, y1 = p
