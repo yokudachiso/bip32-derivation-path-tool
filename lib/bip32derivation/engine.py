@@ -256,3 +256,11 @@ def _point_add(p: Optional[Tuple[int, int]], q: Optional[Tuple[int, int]]) -> Op
         slope = (y2 - y1) * _inverse(x2 - x1, FIELD_PRIME) % FIELD_PRIME
     x3 = (slope * slope - x1 - x2) % FIELD_PRIME
     y3 = (slope * (x1 - x3) - y1) % FIELD_PRIME
+    return x3, y3
+
+
+def _scalar_mult(scalar: int, point: Tuple[int, int]) -> Optional[Tuple[int, int]]:
+    result: Optional[Tuple[int, int]] = None
+    addend: Optional[Tuple[int, int]] = point
+    while scalar:
+        if scalar & 1:
