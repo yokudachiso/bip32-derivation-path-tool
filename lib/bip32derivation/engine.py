@@ -264,3 +264,11 @@ def _scalar_mult(scalar: int, point: Tuple[int, int]) -> Optional[Tuple[int, int
     addend: Optional[Tuple[int, int]] = point
     while scalar:
         if scalar & 1:
+            result = _point_add(result, addend)
+        addend = _point_add(addend, addend)
+        scalar >>= 1
+    return result
+
+
+def _encode_point(point: Optional[Tuple[int, int]]) -> bytes:
+    if point is None:
