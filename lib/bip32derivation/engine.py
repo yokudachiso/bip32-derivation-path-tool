@@ -272,3 +272,12 @@ def _scalar_mult(scalar: int, point: Tuple[int, int]) -> Optional[Tuple[int, int
 
 def _encode_point(point: Optional[Tuple[int, int]]) -> bytes:
     if point is None:
+        raise DerivationError("point at infinity")
+    x, y = point
+    prefix = b"\x02" if y % 2 == 0 else b"\x03"
+    return prefix + x.to_bytes(32, "big")
+
+
+def _decode_point(data: bytes) -> Tuple[int, int]:
+    if len(data) != 33 or data[0] not in (2, 3):
+        raise DerivationError("invalid compressed point")
