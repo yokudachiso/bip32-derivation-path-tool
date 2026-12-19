@@ -281,3 +281,11 @@ def _encode_point(point: Optional[Tuple[int, int]]) -> bytes:
 def _decode_point(data: bytes) -> Tuple[int, int]:
     if len(data) != 33 or data[0] not in (2, 3):
         raise DerivationError("invalid compressed point")
+    x = int.from_bytes(data[1:], "big")
+    rhs = (pow(x, 3, FIELD_PRIME) + 7) % FIELD_PRIME
+    y = pow(rhs, (FIELD_PRIME + 1) // 4, FIELD_PRIME)
+    if (y * y) % FIELD_PRIME != rhs:
+        raise DerivationError("point is not on the curve")
+    if y % 2 != data[0] % 2:
+        y = FIELD_PRIME - y
+    return x, y
