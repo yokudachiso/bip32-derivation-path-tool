@@ -99,3 +99,5 @@ Pass `--list N` with the base path. The tool derives the parent of the last segm
 
 The tool is offline and never contacts a network or node. It performs no BIP39 wordlist lookup, no SHA-256 mnemonic checksum repair, and no seed generation; it operates strictly on already-serialized extended keys.
 
+Extended keys are sensitive material. Private keys printed to a terminal may persist in shell history or scrollback, so prefer public keys for inspection and treat any xprv output as confidential.
+
