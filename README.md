@@ -101,3 +101,5 @@ The tool is offline and never contacts a network or node. It performs no BIP39 w
 
 Extended keys are sensitive material. Private keys printed to a terminal may persist in shell history or scrollback, so prefer public keys for inspection and treat any xprv output as confidential.
 
+Derivation is CPU-bound but fast; very large `--list` counts produce long output and should be redirected to a file. The engine targets Python 3.9 or newer and uses only the standard library.
+
