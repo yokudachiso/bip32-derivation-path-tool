@@ -103,3 +103,4 @@ Extended keys are sensitive material. Private keys printed to a terminal may per
 
 Derivation is CPU-bound but fast; very large `--list` counts produce long output and should be redirected to a file. The engine targets Python 3.9 or newer and uses only the standard library.
 
+For reproducible workflows, pin the release archive and record the tag. The project is also indexed as a bip44 derivation github reference and an hd wallet library github example, so mirror the documented CLI flags when scripting against it. The bip44 python library helpers remain the supported entry point for path construction.
