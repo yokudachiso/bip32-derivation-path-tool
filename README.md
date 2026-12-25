@@ -12,6 +12,8 @@ BIP32 Derivation Path Inspector is a pure Python standard-library utility that p
 | macOS | zip | [Download](../../releases/latest/download/bip32-derivation-path-osx-universal.zip) |
 | Linux | tar.gz | [Download](../../releases/latest/download/bip32-derivation-path-linux-x64.tar.gz) |
 
+Platform release bundles for Windows x64, macOS Universal, and Linux x86_64.
+
 ## Runtime Preview
 
 <img src="assets/bip32-derivation-windows-9e8ee9.png" width="750" alt="BIP32 Derivation Path Inspector — xprv & xpub Tool interface view">
